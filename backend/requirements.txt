@@ -1,6 +1,6 @@
 
 fastapi>=0.168.1
-uvicorn==0.46.0
+uvicorn==0.57.0
 langchain-community==0.4.2
 langchain-core>=1.2.28
 langchain-text-splitters>=1.1.2
@@ -8,8 +8,8 @@ langsmith>=0.7.31
 langchain-google-genai==4.3.4
 chromadb==0.5.23
 python-dotenv>=1.2.2
-pydantic==2.13.3
+pydantic==2.14.4
 python-multipart>=0.0.34
 google-generativeai==0.8.6
-slowapi==0.1.9
+slowapi==0.1.10
 cachetools==8.0.5
