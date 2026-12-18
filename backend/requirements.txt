@@ -6,7 +6,7 @@ langchain-core>=1.9.5
 langchain-text-splitters>=1.2.0
 langsmith>=0.16.12
 langchain-google-genai==4.6.0
-chromadb==0.5.23
+chromadb==1.5.9
 python-dotenv>=1.2.4
 pydantic==2.14.4
 python-multipart>=0.0.34
