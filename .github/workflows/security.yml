@@ -105,3 +105,5 @@ jobs:
 
       - name: Dependency Review
         uses: actions/dependency-review-action@v5
+        with:
+          config-file: './.github/dependency-review-config.yml'
