@@ -6,7 +6,7 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 5
     labels:
       - "dependencies"
       - "python"
@@ -15,6 +15,18 @@ updates:
         patterns:
           - "langchain*"
           - "langsmith"
+      # All remaining minor/patch backend updates land as one PR per week
+      # instead of one PR per package.
+      backend-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "langchain*"
+          - "langsmith"
+        update-types:
+          - "minor"
+          - "patch"
       security:
         applies-to: security-updates
         patterns:
@@ -26,10 +38,29 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 5
     labels:
       - "dependencies"
       - "javascript"
+    groups:
+      # vite and @vitejs/* must move together: @vitejs/plugin-react
+      # declares a peer range on vite, so bumping one without the other
+      # breaks `npm install` with ERESOLVE.
+      vite:
+        applies-to: version-updates
+        patterns:
+          - "vite"
+          - "@vitejs/*"
+      frontend-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "vite"
+          - "@vitejs/*"
+        update-types:
+          - "minor"
+          - "patch"
 
   # GitHub Actions
   - package-ecosystem: "github-actions"
