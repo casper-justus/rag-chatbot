@@ -13,24 +13,24 @@ jobs:
     timeout-minutes: 30
     if: github.actor == 'dependabot[bot]'
     steps:
-      - name: Fetch Dependabot metadata
-        id: meta
-        uses: dependabot/fetch-metadata@v3
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Approve PR
-        run: gh pr review --approve "$PR_URL"
-        env:
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
+      # No approve step: the GitHub Actions token is not permitted to
+      # approve pull requests, and no approval is required to merge here.
       # Wait until every PR check (CI, security scans, Vercel preview)
       # has completed. `gh pr checks --watch` exits non-zero if any
       # check fails, which skips the merge step below and leaves the
       # PR open for a human instead of merging a broken update.
       - name: Wait for checks to pass
-        run: gh pr checks "$PR_URL" --watch --interval 20
+        run: |
+          # Checks (e.g. Vercel) may not be registered yet right after
+          # the PR event fires; wait until some are reported first.
+          for i in $(seq 1 30); do
+            if gh pr checks "$PR_URL" 2>&1 | grep -q "no checks reported"; then
+              sleep 10
+            else
+              break
+            fi
+          done
+          gh pr checks "$PR_URL" --watch --interval 20
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
